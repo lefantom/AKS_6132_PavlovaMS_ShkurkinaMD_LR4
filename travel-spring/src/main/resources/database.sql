@@ -53,3 +53,13 @@ VALUES
     ('Прогулка у Эйфелевой башни', 'Красивый вид',
      48.8584, 2.2945, 5,
      'достопримечательности,прогулка', 1);
+
+CREATE TABLE IF NOT EXISTS audit_log (
+                                         id BIGSERIAL PRIMARY KEY,
+                                         operation VARCHAR(20) NOT NULL,
+    entity_type VARCHAR(100) NOT NULL,
+    entity_id INTEGER NOT NULL,
+    old_values TEXT,
+    new_values TEXT,
+    created_at TIMESTAMP WITH TIME ZONE NOT NULL
+                             );
